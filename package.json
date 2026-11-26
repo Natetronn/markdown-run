@@ -4,7 +4,6 @@
 	"description": "VS Code's own Markdown preview, with a Run button on shell code blocks that runs them in a terminal.",
 	"version": "0.3.4",
 	"publisher": "natetronn",
-	"private": true,
 	"license": "MIT",
 	"repository": {
 		"type": "git",
