@@ -10,7 +10,7 @@ import { crc32, deflateRawSync } from 'node:zlib';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-const INCLUDED = ['package.json', 'README.md', 'src', 'media'];
+const INCLUDED = ['package.json', 'README.md', 'LICENSE', 'src', 'media'];
 
 const files = INCLUDED.flatMap((entry) =>
 	statSync(join(root, entry)).isDirectory()
@@ -19,7 +19,7 @@ const files = INCLUDED.flatMap((entry) =>
 				.filter((file) => statSync(join(root, file)).isFile())
 		: [entry],
 )
-	.filter((file) => !file.endsWith('.test.js'))
+	.filter((file) => !file.endsWith('.test.js') && file !== join('media', 'icon.svg'))
 	.sort();
 
 const archive = zip([
@@ -68,6 +68,7 @@ function vsixManifest(m) {
 		<DisplayName>${x(m.displayName)}</DisplayName>
 		<Description xml:space="preserve">${x(m.description)}</Description>
 		<Categories>${x((m.categories ?? []).join(','))}</Categories>
+		<Tags>${x((m.keywords ?? []).join(','))}</Tags>
 		<GalleryFlags>Public</GalleryFlags>
 		<Properties>
 			<Property Id="Microsoft.VisualStudio.Code.Engine" Value="${x(m.engines.vscode)}"/>
@@ -84,6 +85,8 @@ function vsixManifest(m) {
 	<Assets>
 		<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
 		<Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+		<Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true"/>
+		<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${x(m.icon)}" Addressable="true"/>
 	</Assets>
 </PackageManifest>
 `;

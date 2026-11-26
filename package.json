@@ -9,12 +9,31 @@
 		"type": "git",
 		"url": "https://github.com/Natetronn/markdown-run.git"
 	},
+	"homepage": "https://github.com/Natetronn/markdown-run#readme",
+	"bugs": {
+		"url": "https://github.com/Natetronn/markdown-run/issues"
+	},
 	"engines": {
 		"vscode": "^1.93.0"
 	},
 	"categories": [
 		"Other"
 	],
+	"keywords": [
+		"markdown",
+		"preview",
+		"run",
+		"shell",
+		"terminal",
+		"bash",
+		"code block",
+		"runnable"
+	],
+	"icon": "media/icon.png",
+	"galleryBanner": {
+		"color": "#1e1e2e",
+		"theme": "dark"
+	},
 	"main": "./src/extension.js",
 	"activationEvents": [
 		"onLanguage:markdown",

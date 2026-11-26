@@ -1,0 +1,6 @@
+.git/**
+.gitignore
+dist/**
+scripts/**
+media/icon.svg
+**/*.test.js
