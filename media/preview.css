@@ -1,0 +1,121 @@
+/* Run controls on code blocks, placed and drawn like the built-in preview's copy button. */
+
+pre.run-block {
+	padding-right: 112px;
+}
+
+pre.run-block.is-running {
+	padding-right: 168px;
+	box-shadow: inset 2px 0 0 var(--vscode-debugIcon-startForeground, #89d185);
+}
+
+.run-bar {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	gap: 4px;
+	user-select: none;
+	font-family: var(--vscode-font-family, system-ui, sans-serif);
+	font-size: 12px;
+	line-height: 1;
+}
+
+.run-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid var(--vscode-widget-border, rgba(127, 127, 127, 0.35));
+	border-radius: 4px;
+	background-color: var(--vscode-textCodeBlock-background, var(--vscode-editor-background));
+	color: var(--vscode-editor-foreground);
+	font: inherit;
+	cursor: pointer;
+}
+
+.run-button--label {
+	padding: 0 9px 0 7px;
+}
+
+.run-button svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+.run-button:hover {
+	background-color: var(--vscode-toolbar-hoverBackground, rgba(90, 93, 94, 0.31));
+}
+
+.run-button:active {
+	background-color: var(--vscode-toolbar-activeBackground, rgba(99, 102, 103, 0.31));
+}
+
+.run-button:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 1px;
+}
+
+.run-icon-play {
+	color: var(--vscode-debugIcon-startForeground, #89d185);
+}
+
+.run-icon-stop {
+	color: var(--vscode-debugIcon-stopForeground, #f48771);
+}
+
+/* Copy shows on hover or focus, as the built-in one does. */
+.run-button[data-action='copy'] {
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+pre:hover .run-button[data-action='copy'],
+.run-button[data-action='copy']:focus-visible,
+.run-button.is-copied {
+	opacity: 1;
+}
+
+.run-button.is-copied {
+	color: var(--vscode-testing-iconPassed, #73c991);
+}
+
+.run-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--vscode-debugIcon-startForeground, #89d185);
+	animation: run-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes run-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.run-dot {
+		animation: none;
+	}
+}
+
+/* Task lists (`- [ ]`): the box takes the bullet's place, as on GitHub. */
+.task-list-item {
+	list-style-type: none;
+}
+
+.task-list-item-checkbox {
+	margin: 0 0.2em 0.25em -1.4em;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+.task-list-item-checkbox:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 1px;
+}

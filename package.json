@@ -1,0 +1,179 @@
+{
+	"name": "markdown-run",
+	"displayName": "Markdown Run",
+	"description": "VS Code's own Markdown preview, with a Run button on shell code blocks that runs them in a terminal.",
+	"version": "0.3.4",
+	"publisher": "natetronn",
+	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Natetronn/markdown-run.git"
+	},
+	"engines": {
+		"vscode": "^1.93.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"main": "./src/extension.js",
+	"activationEvents": [
+		"onLanguage:markdown",
+		"onCustomEditor:markdownRun.preview"
+	],
+	"scripts": {
+		"test": "node --test src/blocks.test.js src/tagfilter.test.js src/redirect.test.js src/external.test.js",
+		"package": "node scripts/pack.mjs",
+		"install-extension": "node scripts/pack.mjs --install"
+	},
+	"contributes": {
+		"customEditors": [
+			{
+				"viewType": "markdownRun.preview",
+				"displayName": "Markdown Run Preview",
+				"selector": [
+					{
+						"filenamePattern": "*.{md,markdown,mdown,mkdn,mkd,mdwn,mdtxt,mdtext}"
+					}
+				],
+				"priority": "option"
+			}
+		],
+		"commands": [
+			{
+				"command": "markdownRun.openPreview",
+				"title": "Open Preview with Run Buttons",
+				"category": "Markdown Run"
+			},
+			{
+				"command": "markdownRun.showSource",
+				"title": "Show Source",
+				"category": "Markdown Run"
+			},
+			{
+				"command": "markdownRun.openExternal",
+				"title": "Open in External Viewer",
+				"category": "Markdown Run",
+				"icon": "$(link-external)"
+			},
+			{
+				"command": "markdownRun.runAtCursor",
+				"title": "Run Code Block at Cursor",
+				"category": "Markdown Run"
+			},
+			{
+				"command": "markdownRun.run",
+				"title": "Run Code Block",
+				"category": "Markdown Run"
+			},
+			{
+				"command": "markdownRun.stop",
+				"title": "Stop Code Block",
+				"category": "Markdown Run"
+			},
+			{
+				"command": "markdownRun.showTerminal",
+				"title": "Show Code Block's Terminal",
+				"category": "Markdown Run"
+			},
+			{
+				"command": "markdownRun.copy",
+				"title": "Copy Code Block",
+				"category": "Markdown Run"
+			}
+		],
+		"menus": {
+			"editor/title": [
+				{
+					"command": "markdownRun.openExternal",
+					"when": "activeCustomEditorId == 'markdownRun.preview' || resourceLangId == markdown",
+					"group": "navigation"
+				}
+			],
+			"explorer/context": [
+				{
+					"command": "markdownRun.openExternal",
+					"when": "resourceLangId == markdown",
+					"group": "navigation"
+				}
+			],
+			"commandPalette": [
+				{
+					"command": "markdownRun.openPreview",
+					"when": "editorLangId == markdown"
+				},
+				{
+					"command": "markdownRun.showSource",
+					"when": "activeCustomEditorId == 'markdownRun.preview'"
+				},
+				{
+					"command": "markdownRun.runAtCursor",
+					"when": "editorLangId == markdown"
+				},
+				{
+					"command": "markdownRun.openExternal",
+					"when": "resourceLangId == markdown || activeCustomEditorId == 'markdownRun.preview'"
+				},
+				{
+					"command": "markdownRun.run",
+					"when": "false"
+				},
+				{
+					"command": "markdownRun.stop",
+					"when": "false"
+				},
+				{
+					"command": "markdownRun.showTerminal",
+					"when": "false"
+				},
+				{
+					"command": "markdownRun.copy",
+					"when": "false"
+				}
+			]
+		},
+		"configuration": {
+			"title": "Markdown Run",
+			"properties": {
+				"markdownRun.languages": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						"sh",
+						"bash",
+						"zsh",
+						"shell",
+						"shellscript",
+						"console"
+					],
+					"description": "Code block languages that get a Run button."
+				},
+				"markdownRun.codeLens": {
+					"type": "boolean",
+					"default": true,
+					"description": "Also show Run above those code blocks in the Markdown editor."
+				},
+				"markdownRun.externalViewer": {
+					"type": "string",
+					"default": "",
+					"markdownDescription": "Command that **Open in External Viewer** runs, e.g. `typora` or `firefox ${file}`. The file is appended unless the command contains `${file}`. Empty: the system's default app for Markdown files."
+				},
+				"markdownRun.cwd": {
+					"type": "string",
+					"enum": [
+						"workspace",
+						"file"
+					],
+					"enumDescriptions": [
+						"The workspace folder that holds the file.",
+						"The file's own folder."
+					],
+					"default": "workspace",
+					"description": "Where commands run, unless a block sets its own cwd."
+				}
+			}
+		}
+	}
+}
